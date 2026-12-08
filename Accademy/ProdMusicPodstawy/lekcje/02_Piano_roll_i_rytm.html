@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Piano roll i rytm – plac zabaw | 4NOX WAV</title>
+<style>
+:root{color-scheme:light;--bg:#f3f6f4;--card:#fff;--line:#d3dbd7;--text:#14181b;--muted:#5b6872;--acc:#08965d;--accd:rgba(8,150,93,.12);--cell:#e6ebe8;--cellb:#d8dfdb;--blk:#c4ccc8;--warn:#c2410c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#101215;--card:#171a1f;--line:#262b32;--text:#e8ecef;--muted:#9aa5af;--acc:#5de8a5;--accd:rgba(93,232,165,.13);--cell:#1f242a;--cellb:#2a3037;--blk:#14171b;--warn:#ffb36b}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#101215;--card:#171a1f;--line:#262b32;--text:#e8ecef;--muted:#9aa5af;--acc:#5de8a5;--accd:rgba(93,232,165,.13);--cell:#1f242a;--cellb:#2a3037;--blk:#14171b;--warn:#ffb36b}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:900px;margin:0 auto;padding:22px 16px 40px}
+.k{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);font-weight:600}
+h1{font-size:clamp(26px,5vw,36px);line-height:1.15;margin:6px 0 8px;letter-spacing:-.02em}
+h2{font-size:18px;margin:22px 0 8px}p{color:var(--muted);margin:0 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.row{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:10px 0}
+button,select{font:inherit;font-size:14px;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer}
+button.play{background:var(--acc);color:#06140d;border-color:var(--acc);font-weight:700}
+label{font-size:14px}label b{color:var(--acc)}input[type=range]{accent-color:var(--acc);width:140px;vertical-align:middle}
+.sc{overflow-x:auto}.grid{display:grid;grid-template-columns:70px repeat(16,minmax(20px,1fr));gap:3px;min-width:470px}
+.grid .l{font-size:11px;color:var(--muted);display:flex;align-items:center;padding-left:4px;border-radius:5px}
+.grid .l.blk{background:var(--blk)}.grid .l.dim{opacity:.35}
+.grid i{height:22px;border-radius:5px;background:var(--cell);cursor:pointer}
+.grid i.b{background:var(--cellb)}.grid i.dim{opacity:.4}.grid i.on{background:var(--acc);opacity:1}
+.grid i.now{outline:2px solid var(--warn);outline-offset:-2px}
+.drums i{height:30px}.drums .l{font-size:12px}
+.hear{border-left:3px solid var(--acc);background:var(--accd);border-radius:0 10px 10px 0;padding:10px 14px;color:var(--text);font-size:15px;margin-top:10px}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.g3 h3{margin:0 0 4px;font-size:15px;color:var(--acc)}.g3 p{margin:0;font-size:14px}
+footer{margin-top:30px;font-size:13px;color:var(--muted);text-align:center}footer a{color:var(--acc);font-weight:600;text-decoration:none}
+</style></head><body><main>
+<div class="k">4NOX WAV · Szkoła produkcji muzyki</div>
+<h1>Piano roll i rytm – plac zabaw</h1>
+<p>Klikaj kwadraty, żeby wstawiać nuty i uderzenia perkusji. Pętla ma 1 takt 4/4 podzielony na 16 kroków (szesnastek). Zaczynasz od gotowych wzorów albo od pustej siatki.</p>
+
+<div class="card">
+ <div class="row"><button id="play" class="play">▶ Odtwórz</button>
+  <label>Tempo <b id="bv"></b> <input type="range" id="bpm" min="60" max="180" value="100"></label>
+  <label>Swing <b id="sv"></b> <input type="range" id="sw" min="0" max="50" value="0"></label></div>
+ <div class="row"><select id="pat"></select><select id="scale"><option value="0">Skala: wszystkie dźwięki</option><option value="1" selected>Skala: C-dur</option><option value="2">Skala: C-moll</option><option value="3">Skala: pentatonika moll</option></select></div>
+</div>
+
+<h2>Rytm</h2><div class="card sc"><div class="grid drums" id="dr"></div></div>
+<h2>Piano roll (melodia)</h2><div class="card sc"><div class="grid" id="pr"></div></div>
+<div class="hear" id="desc">Wybierz wzór z listy albo zacznij od pustej siatki.</div>
+
+<h2>Ćwiczenia</h2>
+<div class="g3">
+<div class="card"><h3>1. Backbeat</h3><p>Ustaw stopę na krokach 1 i 9, a werbel na 5 i 13. To fundament większości beatów.</p></div>
+<div class="card"><h3>2. Swing</h3><p>Zwiększ swing do 20–30% i posłuchaj, jak „pływa” hi-hat. Co się dzieje z parzystymi krokami?</p></div>
+<div class="card"><h3>3. Zostań w skali</h3><p>Zagraj melodię wyłącznie na jasnych wierszach (dźwięki skali). Potem dodaj jedną „obcą” nutę i posłuchaj różnicy.</p></div>
+</div>
+<footer>Kurs produkcji muzyki · <a href="https://4noxwav.com">4noxwav.com</a></footer>
+</main>
+<script>
+const $=s=>document.querySelector(s);const AC=new (window.AudioContext||window.webkitAudioContext)();
+const SC=[null,[0,2,4,5,7,9,11,12],[0,2,3,5,7,8,10,12],[0,3,5,7,10,12]];
+const NN=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'],BLK=[1,3,6,8,10];
+const DR=['Stopa','Werbel','Hi-hat'];
+const dr=DR.map(()=>Array(16).fill(0)),notes=Array.from({length:16},()=>new Set());
+const dEl=[],nEl={};
+function mk(host,rows,onc){}
+// drums grid
+(function(){const h=$('#dr');DR.forEach((n,r)=>{const l=document.createElement('div');l.className='l';l.textContent=n;h.appendChild(l);dEl[r]=[];for(let s=0;s<16;s++){const e=document.createElement('i');if(s%4==0)e.className='b';e.onclick=()=>{dr[r][s]^=1;e.classList.toggle('on',!!dr[r][s]);if(dr[r][s])hit(r,AC.currentTime)};h.appendChild(e);dEl[r][s]=e}})})();
+// piano roll grid
+(function(){const h=$('#pr');for(let m=72;m>=60;m--){const l=document.createElement('div');l.className='l'+(BLK.includes(m%12)?' blk':'');l.id='l'+m;l.textContent=NN[m%12]+(Math.floor(m/12)-1);h.appendChild(l);for(let s=0;s<16;s++){const e=document.createElement('i');e.className=(s%4==0?'b ':'')+'r'+m;e.dataset.m=m;e.dataset.s=s;e.onclick=()=>{const S=notes[s];if(S.has(m))S.delete(m);else{S.add(m);tone(m,AC.currentTime,.3)}e.classList.toggle('on',S.has(m))};h.appendChild(e);(nEl[m]=nEl[m]||[])[s]=e}}})();
+function scale(){const k=+$('#scale').value,pc=SC[k];for(let m=60;m<=72;m++){const ok=!pc||pc.includes(m-60);$('#l'+m).classList.toggle('dim',!ok);nEl[m].forEach(e=>e.classList.toggle('dim',!ok))}}
+$('#scale').onchange=scale;
+// audio
+const NB=AC.createBuffer(1,AC.sampleRate,AC.sampleRate);{const d=NB.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+const M=AC.createGain();M.gain.value=.7;M.connect(AC.destination);
+function noise(t,dur,hp,g){const s=AC.createBufferSource();s.buffer=NB;const f=AC.createBiquadFilter();f.type='highpass';f.frequency.value=hp;const a=AC.createGain();a.gain.setValueAtTime(g,t);a.gain.exponentialRampToValueAtTime(.001,t+dur);s.connect(f);f.connect(a);a.connect(M);s.start(t);s.stop(t+dur)}
+function tone(m,t,dur,type='sawtooth',g=.12){const o=AC.createOscillator(),l=AC.createBiquadFilter(),a=AC.createGain();o.type=type;o.frequency.value=440*Math.pow(2,(m-69)/12);l.frequency.value=2200;a.gain.setValueAtTime(g,t);a.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(l);l.connect(a);a.connect(M);o.start(t);o.stop(t+dur+.05)}
+function hit(r,t){if(r==0){const o=AC.createOscillator(),a=AC.createGain();o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(45,t+.15);a.gain.setValueAtTime(.9,t);a.gain.exponentialRampToValueAtTime(.001,t+.3);o.connect(a);a.connect(M);o.start(t);o.stop(t+.35)}else if(r==1){noise(t,.14,1500,.4);const o=AC.createOscillator(),a=AC.createGain();o.type='triangle';o.frequency.value=190;a.gain.setValueAtTime(.3,t);a.gain.exponentialRampToValueAtTime(.001,t+.1);o.connect(a);a.connect(M);o.start(t);o.stop(t+.12)}else noise(t,.05,7000,.18)}
+let on=false,timer,step=0,next=0;
+function bu(){const b=+$('#bpm').value;$('#bv').textContent=b+' BPM';$('#sv').textContent=$('#sw').value+'%'}
+$('#bpm').oninput=bu;$('#sw').oninput=bu;
+function mark(s){for(let i=0;i<16;i++){const c=s==i;dEl.forEach(r=>r[i].classList.toggle('now',c));for(let m=60;m<=72;m++)nEl[m][i].classList.toggle('now',c)}}
+$('#play').onclick=()=>{if(on){on=false;clearInterval(timer);mark(-1);$('#play').textContent='▶ Odtwórz';return}
+ AC.resume();on=true;$('#play').textContent='■ Zatrzymaj';step=0;next=AC.currentTime+.05;
+ timer=setInterval(()=>{const dur=60/+$('#bpm').value/4,sw=+$('#sw').value/100;while(next<AC.currentTime+.2){const s=step,t=next+(s%2?sw*dur:0);dr.forEach((r,i)=>r[s]&&hit(i,t));notes[s].forEach(m=>tone(m,t,dur*1.8));setTimeout(()=>on&&mark(s),Math.max(0,(t-AC.currentTime)*1000));next+=dur;step=(step+1)%16}},30)};
+// presets
+const P=[['Pusta siatka',[],[],'Pusta siatka. Zacznij od rytmu, potem dodaj melodię.'],
+['Podstawowy beat',[[1,9,11],[5,13],[1,3,5,7,9,11,13,15]],[],'Stopa na 1 i 9, werbel na 5 i 13 (backbeat), hi-hat co ósemkę.'],
+['House (four on the floor)',[[1,5,9,13],[5,13],[3,7,11,15]],[],'Stopa na każdej ćwierćnucie, werbel na 2 i 4, hi-hat na „i” między uderzeniami.'],
+['Beat + melodia (C-dur)',[[1,9,11],[5,13],[1,3,5,7,9,11,13,15]],[[1,67],[3,64],[5,67],[7,72],[9,69],[11,67],[13,64],[15,62]],'Prosta melodia w C-dur nad podstawowym beatem. Zmień skalę i zobacz, które nuty wychodzą poza nią.'],
+['Pentatonika moll',[[1,9],[5,13],[1,3,5,7,9,11,13,15]],[[1,60],[4,63],[7,65],[9,67],[12,70],[15,67]],'Pentatonika moll: pięć dźwięków, które praktycznie nie mogą zabrzmieć fałszywie.']];
+P.forEach((p,i)=>{const o=document.createElement('option');o.value=i;o.textContent=p[0];$('#pat').appendChild(o)});
+$('#pat').onchange=e=>{const p=P[+e.target.value];dr.forEach(r=>r.fill(0));notes.forEach(s=>s.clear());p[1].forEach((st,r)=>st.forEach(x=>dr[r][x-1]=1));p[2].forEach(([s,m])=>notes[s-1].add(m));dr.forEach((r,i)=>r.forEach((v,s)=>dEl[i][s].classList.toggle('on',!!v)));for(let m=60;m<=72;m++)nEl[m].forEach((e,s)=>e.classList.toggle('on',notes[s].has(m)));$('#desc').textContent=p[3];
+ if(+e.target.value==3)$('#scale').value=1;if(+e.target.value==4)$('#scale').value=3;scale()};
+bu();scale();
+</script></body></html>

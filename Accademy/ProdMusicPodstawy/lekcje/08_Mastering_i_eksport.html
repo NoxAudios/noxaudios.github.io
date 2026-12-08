@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mastering – plac zabaw | 4NOX WAV</title>
+<style>
+:root{color-scheme:light;--bg:#f3f6f4;--card:#fff;--line:#d3dbd7;--text:#14181b;--muted:#5b6872;--acc:#08965d;--accd:rgba(8,150,93,.12);--grid:#d9dfdc;--warn:#c2410c;--red:#d11a2a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#101215;--card:#171a1f;--line:#262b32;--text:#e8ecef;--muted:#9aa5af;--acc:#5de8a5;--accd:rgba(93,232,165,.13);--grid:#262b32;--warn:#ffb36b;--red:#ff5d6c}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#101215;--card:#171a1f;--line:#262b32;--text:#e8ecef;--muted:#9aa5af;--acc:#5de8a5;--accd:rgba(93,232,165,.13);--grid:#262b32;--warn:#ffb36b;--red:#ff5d6c}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:900px;margin:0 auto;padding:22px 16px 40px}
+.k{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);font-weight:600}
+h1{font-size:clamp(26px,5vw,36px);line-height:1.15;margin:6px 0 8px;letter-spacing:-.02em}
+h2{font-size:18px;margin:0 0 6px}p{color:var(--muted);margin:0 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+button{font:inherit;font-size:14px;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer}
+button.play{background:var(--acc);color:#06140d;border-color:var(--acc);font-weight:700}button.act{background:var(--accd);border-color:var(--acc);color:var(--acc);font-weight:700}
+.big{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:flex-end;margin-bottom:8px}
+.big div{font-size:13px;color:var(--muted)}.big b{display:block;font-size:30px;line-height:1.1;color:var(--text)}.big b.red{color:var(--red)}
+.scale{position:relative;height:30px;margin:26px 6px 22px;border-radius:8px;background:linear-gradient(90deg,#1fb56f,#1fb56f 45%,#e5b02a 70%,#e23a46)}
+.scale .t{position:absolute;top:-18px;font-size:11px;color:var(--muted);transform:translateX(-50%);white-space:nowrap}.scale .t::after{content:"";position:absolute;left:50%;top:15px;height:22px;border-left:1px dashed var(--muted)}
+.scale .nd{position:absolute;top:-4px;bottom:-4px;width:4px;background:var(--text);border-radius:2px;transition:left .1s}
+.scale .ax{position:absolute;bottom:-18px;font-size:11px;color:var(--muted);transform:translateX(-50%)}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px 18px}
+.ctl label{font-size:14px;display:block}.ctl b{color:var(--acc);float:right}.ctl input{width:100%;accent-color:var(--acc)}
+.hear{border-left:3px solid var(--acc);background:var(--accd);border-radius:0 10px 10px 0;padding:10px 14px;color:var(--text);font-size:15px;margin:10px 0}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:8px}.g3 h3{margin:0 0 4px;font-size:15px;color:var(--acc)}.g3 p{margin:0;font-size:14px}
+small{color:var(--muted);font-size:12px}
+footer{margin-top:30px;font-size:13px;color:var(--muted);text-align:center}footer a{color:var(--acc);font-weight:600;text-decoration:none}
+</style></head><body><main>
+<div class="k">4NOX WAV · Szkoła produkcji muzyki</div>
+<h1>Mastering – plac zabaw</h1>
+<p>Prosty łańcuch masteringowy na gotowym miksie: delikatny <b>EQ</b>, <b>podbicie głośności</b> i <b>limiter</b>. Mierniki pokazują szczyt (dBFS) oraz przybliżoną głośność (LUFS), a skala porównuje ją z poziomami platform.</p>
+<div class="row"><button id="play" class="play">▶ Odtwórz</button><button id="ab" class="act">Po masteringu</button><span id="pre" class="row" style="margin:0"></span></div>
+
+<div class="card">
+ <div class="big"><div>Głośność (przybliżona)<b id="lu">—</b></div><div>Szczyt<b id="pk">—</b></div><div>Szczyt − głośność<b id="plr">—</b></div></div>
+ <div class="scale" id="sc"><div class="nd" id="nd" style="left:0"></div></div>
+ <small>Miernik LUFS jest uproszczony (nie zastępuje prawdziwego miernika w DAW-ie). Skala: od −24 do −4 LUFS.</small>
+</div>
+<div class="card"><h2>Łańcuch masteringowy</h2>
+ <div class="ctl">
+ <div><label>Podbicie głośności <b id="gv"></b></label><input type="range" id="g" min="0" max="15" step="0.5" value="8"></div>
+ <div><label>Pułap limitera (ceiling) <b id="cv"></b></label><input type="range" id="c" min="-3" max="0" step="0.5" value="-1"></div>
+ <div><label>Dół (lekki shelf 100 Hz) <b id="lv"></b></label><input type="range" id="l" min="-4" max="4" step="0.5" value="0"></div>
+ <div><label>Jasność (lekki shelf 8 kHz) <b id="hv"></b></label><input type="range" id="h" min="-4" max="4" step="0.5" value="0"></div>
+ </div></div>
+<div class="hear" id="desc">Wybierz ustawienie albo ustaw suwaki sam. „Przed masteringiem” to oryginalny miks.</div>
+
+<h2 style="margin-top:18px">Ćwiczenia</h2><div class="g3">
+<div class="card"><h3>1. Znajdź −14</h3><p>Podbij głośność tak, żeby wskaźnik pokazał ok. −14 LUFS. Posłuchaj, czy dźwięk nadal oddycha.</p></div>
+<div class="card"><h3>2. Jak daleko można?</h3><p>Zwiększaj podbicie do maksimum. Obserwuj, jak maleje różnica „szczyt − głośność” i kiedy dźwięk zaczyna się „zgniatać”.</p></div>
+<div class="card"><h3>3. Uczciwe A/B</h3><p>Przełączaj „Przed” i „Po”. Zauważ, że „Po” brzmi lepiej głównie dlatego, że jest głośniejsze. Wyrównaj poziom ręcznie i porównaj ponownie.</p></div></div>
+<footer>Kurs produkcji muzyki · <a href="https://4noxwav.com">4noxwav.com</a></footer>
+</main>
+<script>
+const $=s=>document.querySelector(s),cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+const AC=new (window.AudioContext||window.webkitAudioContext)();
+const bus=AC.createGain(),dryG=AC.createGain(),wetG=AC.createGain(),outN=AC.createGain(),mon=AC.createGain();mon.gain.value=.5;
+const lo=AC.createBiquadFilter(),hi=AC.createBiquadFilter(),pre=AC.createGain(),sh=AC.createWaveShaper();
+lo.type='lowshelf';lo.frequency.value=100;hi.type='highshelf';hi.frequency.value=8000;sh.oversample='4x';
+bus.connect(dryG);bus.connect(lo);lo.connect(hi);hi.connect(pre);pre.connect(sh);sh.connect(wetG);dryG.connect(outN);wetG.connect(outN);
+const an=AC.createAnalyser(),kh=AC.createBiquadFilter(),ks=AC.createBiquadFilter(),anK=AC.createAnalyser();an.fftSize=anK.fftSize=2048;
+kh.type='highpass';kh.frequency.value=38;ks.type='highshelf';ks.frequency.value=1500;ks.gain.value=4;
+outN.connect(an);outN.connect(kh);kh.connect(ks);ks.connect(anK);outN.connect(mon);mon.connect(AC.destination);
+const S={g:8,c:-1,l:0,h:0,after:true};
+function curve(){const n=4096,cr=new Float32Array(n),c=Math.pow(10,S.c/20);for(let i=0;i<n;i++){const v=(i/(n-1)*2-1)*4;cr[i]=c*Math.tanh(v/c)}sh.curve=cr}
+function apply(){pre.gain.value=Math.pow(10,S.g/20)*.25;lo.gain.value=S.l;hi.gain.value=S.h;dryG.gain.value=S.after?0:1;wetG.gain.value=S.after?1:0;curve()}
+function ui(){$('#g').value=S.g;$('#c').value=S.c;$('#l').value=S.l;$('#h').value=S.h;$('#gv').textContent='+'+S.g+' dB';$('#cv').textContent=S.c+' dB';$('#lv').textContent=(S.l>0?'+':'')+S.l+' dB';$('#hv').textContent=(S.h>0?'+':'')+S.h+' dB';$('#ab').textContent=S.after?'Po masteringu':'Przed masteringiem';$('#ab').classList.toggle('act',S.after)}
+[['g','g'],['c','c'],['l','l'],['h','h']].forEach(([k,id])=>$('#'+id).oninput=e=>{S[k]=+e.target.value;ui();apply()});
+$('#ab').onclick=()=>{S.after=!S.after;ui();apply()};
+// scale
+const sc=$('#sc');[[-16,'Apple Music −16'],[-14,'Spotify / YouTube −14'],[-8,'bardzo głośno −8']].forEach(([v,t])=>{const e=document.createElement('div');e.className='t';e.style.left=((v+24)/20*100)+'%';e.textContent=t;sc.appendChild(e)});
+[-24,-20,-16,-12,-8,-4].forEach(v=>{const e=document.createElement('div');e.className='ax';e.style.left=((v+24)/20*100)+'%';e.textContent=v;sc.appendChild(e)});
+// meters
+let ms=0,last=performance.now(),pkh=-90;
+function loop(){const now=performance.now(),dt=Math.min(.2,(now-last)/1000);last=now;
+ const b=new Float32Array(anK.fftSize);anK.getFloatTimeDomainData(b);let s=0;for(const v of b)s+=v*v;s/=b.length;ms+=(1-Math.exp(-dt/3))*(s-ms);
+ const lufs=ms>1e-9?-0.691+10*Math.log10(2*ms):-70;
+ const p=new Float32Array(an.fftSize);an.getFloatTimeDomainData(p);let m=0;for(const v of p)m=Math.max(m,Math.abs(v));const pdb=m>1e-5?20*Math.log10(m):-90;pkh=Math.max(pkh-dt*10,pdb);
+ const on=lufs>-60;$('#lu').textContent=on?lufs.toFixed(1)+' LUFS':'—';$('#pk').textContent=pkh>-80?pkh.toFixed(1)+' dB':'—';$('#pk').className=pkh>=-0.1?'red':'';
+ $('#plr').textContent=(on&&pkh>-80)?(pkh-lufs).toFixed(1)+' dB':'—';$('#nd').style.left='calc('+(cl((lufs+24)/20,0,1)*100)+'% - 2px)';requestAnimationFrame(loop)}
+// sound (balanced mix)
+const NB=AC.createBuffer(1,AC.sampleRate,AC.sampleRate);{const d=NB.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+function noise(t,dur,hp,g){const s=AC.createBufferSource();s.buffer=NB;const f=AC.createBiquadFilter();f.type='highpass';f.frequency.value=hp;const a=AC.createGain();a.gain.setValueAtTime(g,t);a.gain.exponentialRampToValueAtTime(.001,t+dur);s.connect(f);f.connect(a);a.connect(bus);s.start(t);s.stop(t+dur)}
+function tone(type,f1,f2,t,dur,g,lp){const o=AC.createOscillator();o.type=type;o.frequency.setValueAtTime(f1,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+dur*.5);const a=AC.createGain();a.gain.setValueAtTime(g,t);a.gain.exponentialRampToValueAtTime(.001,t+dur);let n=o;if(lp){const l=AC.createBiquadFilter();l.frequency.value=lp;o.connect(l);n=l}n.connect(a);a.connect(bus);o.start(t);o.stop(t+dur+.05)}
+const BASS=[55,43.65,65.41,49],CHD=[[220,261.6,329.6],[174.6,220,261.6],[261.6,329.6,392],[196,246.9,293.7]],LEAD={0:440,3:523.25,6:659.25,10:587.33,14:523.25};
+let on=false,timer,step=0,bc=-1,next=0;
+function hit(s,t){if(s==0)bc++;const q=((bc%4)+4)%4;
+ if(s==0||s==8||s==10)tone('sine',150,45,t,.3,.5);
+ if(s==4||s==12){noise(t,.14,1500,.3);tone('triangle',200,120,t,.1,.15)}
+ if(s%2==0)noise(t,.05,7000,.07);
+ if([0,3,6,10,12].includes(s))tone('sawtooth',BASS[q],0,t,.22,.2,500);
+ if(s==0)CHD[q].forEach(f=>tone('sawtooth',f,0,t,1.9,.035,2500));
+ if(s in LEAD)tone('square',LEAD[s],0,t,.25,.06,3000)}
+$('#play').onclick=()=>{if(on){on=false;clearInterval(timer);$('#play').textContent='▶ Odtwórz';return}AC.resume();on=true;$('#play').textContent='■ Zatrzymaj';step=0;bc=-1;next=AC.currentTime+.05;
+ timer=setInterval(()=>{while(next<AC.currentTime+.2){hit(step,next);next+=60/100/4;step=(step+1)%16}},30)};
+const P=[['Przed masteringiem',{after:false},'Oryginalny miks bez przetwarzania. Zauważ, że jest cichszy niż to, co zwykle słyszysz na platformach.'],
+['Delikatny mastering',{after:true,g:8,c:-1,l:1,h:1},'Umiarkowane podbicie, pułap −1 dB i bardzo lekkie EQ. Dźwięk jest głośniejszy, ale nadal ma dynamikę.'],
+['Głośny mastering',{after:true,g:12,c:-1,l:1,h:1},'Większe podbicie: wyższa głośność, ale mniejsza różnica między szczytem a głośnością i zauważalniejsze ograniczanie.'],
+['Za mocno',{after:true,g:15,c:-0.5,l:2,h:2},'Maksymalne podbicie: dźwięk jest spłaszczony i zniekształcony. Platformy i tak go ściszą, a Ty tracisz uderzenie.']];
+P.forEach(p=>{const b=document.createElement('button');b.textContent=p[0];b.onclick=()=>{Object.assign(S,p[1]);ui();apply();$('#desc').textContent=p[2]};$('#pre').appendChild(b)});
+ui();apply();loop();
+</script></body></html>

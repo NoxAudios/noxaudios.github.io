@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pogłos i delay – plac zabaw | 4NOX WAV</title>
+<style>
+:root{color-scheme:light;--bg:#f3f6f4;--card:#fff;--line:#d3dbd7;--text:#14181b;--muted:#5b6872;--acc:#08965d;--accd:rgba(8,150,93,.12);--grid:#d9dfdc;--warn:#c2410c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#101215;--card:#171a1f;--line:#262b32;--text:#e8ecef;--muted:#9aa5af;--acc:#5de8a5;--accd:rgba(93,232,165,.13);--grid:#262b32;--warn:#ffb36b}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#101215;--card:#171a1f;--line:#262b32;--text:#e8ecef;--muted:#9aa5af;--acc:#5de8a5;--accd:rgba(93,232,165,.13);--grid:#262b32;--warn:#ffb36b}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:900px;margin:0 auto;padding:22px 16px 40px}
+.k{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);font-weight:600}
+h1{font-size:clamp(26px,5vw,36px);line-height:1.15;margin:6px 0 8px;letter-spacing:-.02em}
+h2{font-size:18px;margin:0}p{color:var(--muted);margin:0 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+button,select{font:inherit;font-size:14px;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer}
+button.play{background:var(--acc);color:#06140d;border-color:var(--acc);font-weight:700}button.act{background:var(--accd);border-color:var(--acc);color:var(--acc);font-weight:600}
+canvas{display:block;width:100%;height:120px}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px 18px;margin-top:8px}
+.ctl label{font-size:14px;display:block}.ctl b{color:var(--acc);float:right}.ctl input,.ctl select{width:100%;accent-color:var(--acc)}
+.hear{border-left:3px solid var(--acc);background:var(--accd);border-radius:0 10px 10px 0;padding:10px 14px;color:var(--text);font-size:15px;margin:10px 0}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.g3 h3{margin:0 0 4px;font-size:15px;color:var(--acc)}.g3 p{margin:0;font-size:14px}
+footer{margin-top:30px;font-size:13px;color:var(--muted);text-align:center}footer a{color:var(--acc);font-weight:600;text-decoration:none}
+</style></head><body><main>
+<div class="k">4NOX WAV · Szkoła produkcji muzyki</div>
+<h1>Pogłos i delay – plac zabaw</h1>
+<p>Efekty przestrzenne dodają głębi. Posłuchaj prostego loopa (werbel i krótkie dźwięki melodii) i ustawiaj <b>pogłos</b> oraz <b>delay</b>. Wykresy pokazują, co się dzieje z dźwiękiem w czasie.</p>
+<div class="row"><button id="play" class="play">▶ Odtwórz</button><span id="pre" class="row" style="margin:0"></span></div>
+
+<div class="card"><div class="hd"><h2>Pogłos (reverb)</h2><button id="ron" class="act">włączony</button></div>
+ <canvas id="rc" aria-label="Wykres pogłosu"></canvas>
+ <div class="ctl"><div><label>Mix <b id="rmv"></b></label><input type="range" id="rm" min="0" max="100" value="25"></div>
+ <div><label>Czas pogłosu <b id="rdv"></b></label><input type="range" id="rd" min="0.2" max="6" step="0.1" value="1.8"></div>
+ <div><label>Pre-delay <b id="rpv"></b></label><input type="range" id="rp" min="0" max="150" value="25"></div>
+ <div><label>Tłumienie wysokich <b id="rhv"></b></label><input type="range" id="rh" min="1000" max="12000" step="100" value="6000"></div></div></div>
+
+<div class="card"><div class="hd"><h2>Delay</h2><button id="don" class="act">włączony</button></div>
+ <canvas id="dc" aria-label="Wykres delay"></canvas>
+ <div class="ctl"><div><label>Mix <b id="dmv"></b></label><input type="range" id="dm" min="0" max="100" value="25"></div>
+ <div><label>Czas (wartość nuty) <b id="dtv"></b></label><select id="dt"><option value="1">1/4</option><option value="0.5">1/8</option><option value="0.75" selected>1/8 punktowana</option><option value="0.25">1/16</option></select></div>
+ <div><label>Feedback <b id="dfv"></b></label><input type="range" id="df" min="0" max="90" value="40"></div>
+ <div><label>Filtr (tłumienie wysokich) <b id="dkv"></b></label><input type="range" id="dk" min="500" max="10000" step="100" value="4000"></div></div></div>
+<div class="hear" id="desc">Wybierz ustawienie albo ustaw pokrętła sam. Tempo: 100 BPM.</div>
+
+<h2 style="margin-top:20px">Ćwiczenia</h2><div class="g3" style="margin-top:8px">
+<div class="card"><h3>1. Znajdź przestrzeń</h3><p>Podnoś Mix pogłosu, aż werbel zacznie „wchodzić” w tło. Potem cofnij o kilka procent. Tyle wystarczy.</p></div>
+<div class="card"><h3>2. Pre-delay</h3><p>Ustaw dłuższy czas pogłosu i porównaj pre-delay 0 i 40 ms. Zobacz, jak dźwięk zachowuje wyrazistość przed ogonem.</p></div>
+<div class="card"><h3>3. Delay w rytmie</h3><p>Przełączaj wartość nuty (1/4, 1/8 punktowana, 1/16) i posłuchaj, jak echo układa się w rytmie loopa. Zmieniaj feedback, żeby zwiększyć liczbę powtórzeń.</p></div></div>
+<footer>Kurs produkcji muzyki · <a href="https://4noxwav.com">4noxwav.com</a></footer>
+</main>
+<script>
+const $=s=>document.querySelector(s),cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+const AC=new (window.AudioContext||window.webkitAudioContext)(),BPM=100,BEAT=60/BPM;
+const dry=AC.createGain(),mst=AC.createGain();mst.gain.value=.6;dry.connect(mst);mst.connect(AC.destination);
+const sR=AC.createGain(),sD=AC.createGain(); // sends
+// reverb chain
+const pre=AC.createDelay(.5),conv=AC.createConvolver(),rLP=AC.createBiquadFilter(),rW=AC.createGain();rLP.type='lowpass';
+sR.connect(pre);pre.connect(conv);conv.connect(rLP);rLP.connect(rW);rW.connect(mst);
+// delay chain
+const dl=AC.createDelay(2),fb=AC.createGain(),dLP=AC.createBiquadFilter(),dW=AC.createGain();dLP.type='lowpass';
+sD.connect(dl);dl.connect(dLP);dLP.connect(fb);fb.connect(dl);dLP.connect(dW);dW.connect(mst);
+const S={rOn:true,dOn:true,rm:25,rd:1.8,rp:25,rh:6000,dm:25,dt:.75,df:40,dk:4000};
+let irT;
+function makeIR(){const len=Math.max(.2,S.rd),n=Math.floor(AC.sampleRate*len),b=AC.createBuffer(2,n,AC.sampleRate);for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<n;i++){d[i]=(Math.random()*2-1)*Math.exp(-6.9*i/n)}}conv.buffer=b}
+function apply(){rW.gain.value=S.rOn?S.rm/100*1.6:0;pre.delayTime.value=S.rp/1000;rLP.frequency.value=S.rh;
+ dW.gain.value=S.dOn?S.dm/100*1.2:0;dl.delayTime.value=BEAT*S.dt;fb.gain.value=S.df/100;dLP.frequency.value=S.dk}
+const U=[['rm','rmv',v=>v+'%'],['rd','rdv',v=>v.toFixed(1)+' s'],['rp','rpv',v=>v+' ms'],['rh','rhv',v=>(v/1000).toFixed(1)+' kHz'],['dm','dmv',v=>v+'%'],['df','dfv',v=>v+'%'],['dk','dkv',v=>(v/1000).toFixed(1)+' kHz']];
+function ui(){U.forEach(([k,id,f])=>{$('#'+k).value=S[k];$('#'+id).textContent=f(+S[k])});$('#dt').value=S.dt;$('#dtv').textContent=Math.round(BEAT*S.dt*1000)+' ms';$('#ron').textContent=S.rOn?'włączony':'wyłączony';$('#ron').classList.toggle('act',S.rOn);$('#don').textContent=S.dOn?'włączony':'wyłączony';$('#don').classList.toggle('act',S.dOn)}
+U.forEach(([k])=>$('#'+k).oninput=e=>{S[k]=+e.target.value;ui();apply();if(k=='rd'){clearTimeout(irT);irT=setTimeout(makeIR,120)}});
+$('#dt').onchange=e=>{S.dt=+e.target.value;ui();apply()};
+$('#ron').onclick=()=>{S.rOn=!S.rOn;ui();apply()};$('#don').onclick=()=>{S.dOn=!S.dOn;ui();apply()};
+// graphics
+const rc=$('#rc'),dc=$('#dc');let W,H;
+function size(){const d=devicePixelRatio||1;[rc,dc].forEach(c=>{c.width=c.clientWidth*d;c.height=c.clientHeight*d;c.getContext('2d').setTransform(d,0,0,d,0,0)});W=rc.clientWidth;H=rc.clientHeight}
+function col(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()}
+function draw(){const a=rc.getContext('2d'),b=dc.getContext('2d');
+ a.clearRect(0,0,W,H);b.clearRect(0,0,W,H);a.font=b.font='11px system-ui,sans-serif';
+ // reverb: envelope over 0..7s
+ const T=7,X=t=>8+t/T*(W-16),Y=v=>H-18-v*(H-34);
+ a.strokeStyle=col('--grid');a.beginPath();a.moveTo(8,Y(0));a.lineTo(W-8,Y(0));a.stroke();a.fillStyle=col('--muted');for(let t=0;t<=6;t+=2)a.fillText(t+' s',X(t)-6,H-4);
+ a.fillStyle=col('--warn');a.fillRect(X(0)-2,Y(1),4,Y(0)-Y(1));a.fillText('dźwięk',X(0)+6,14);
+ const o=S.rOn?S.rm/100:0,t0=S.rp/1000;a.beginPath();a.moveTo(X(t0),Y(0));for(let t=0;t<=T-t0;t+=.05){a.lineTo(X(t0+t),Y(.9*o*Math.exp(-6.9*t/S.rd)))}a.lineTo(X(T),Y(0));a.fillStyle=col('--accd');a.fill();a.strokeStyle=col('--acc');a.lineWidth=2.5;a.stroke();a.lineWidth=1;
+ // delay taps
+ const n=14,dt=BEAT*S.dt,TT=Math.max(2.5,dt*6),X2=t=>8+t/TT*(W-16);
+ b.strokeStyle=col('--grid');b.beginPath();b.moveTo(8,Y(0));b.lineTo(W-8,Y(0));b.stroke();
+ b.fillStyle=col('--warn');b.fillRect(X2(0)-3,Y(1),6,Y(0)-Y(1));b.fillText('dźwięk',X2(0)+8,14);
+ for(let k=1;k<=n;k++){const t=k*dt;if(t>TT)break;const v=(S.dOn?S.dm/100:0)*Math.pow(S.df/100,k-1)*.95+ (S.dOn?0:0);b.fillStyle=col('--acc');b.globalAlpha=.9;b.fillRect(X2(t)-3,Y(v),6,Y(0)-Y(v));b.globalAlpha=1}
+ b.fillStyle=col('--muted');b.fillText('powtórki co '+Math.round(dt*1000)+' ms',W-130,14);requestAnimationFrame(draw)}
+// sound
+const NB=AC.createBuffer(1,AC.sampleRate,AC.sampleRate);{const d=NB.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+function out(g,send){g.connect(dry);if(send){const r=AC.createGain(),d=AC.createGain();r.gain.value=1;d.gain.value=1;g.connect(sR);g.connect(sD)}}
+function noise(t,dur,hp,gain,send){const s=AC.createBufferSource();s.buffer=NB;const f=AC.createBiquadFilter();f.type='highpass';f.frequency.value=hp;const a=AC.createGain();a.gain.setValueAtTime(gain,t);a.gain.exponentialRampToValueAtTime(.001,t+dur);s.connect(f);f.connect(a);out(a,send);s.start(t);s.stop(t+dur)}
+function tone(type,f1,f2,t,dur,g,send,lp){const o=AC.createOscillator();o.type=type;o.frequency.setValueAtTime(f1,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+dur*.5);const a=AC.createGain();a.gain.setValueAtTime(g,t);a.gain.exponentialRampToValueAtTime(.001,t+dur);let n=o;if(lp){const l=AC.createBiquadFilter();l.frequency.value=lp;o.connect(l);n=l}n.connect(a);out(a,send);o.start(t);o.stop(t+dur+.05)}
+const LEAD={0:[440,.12],6:[659.25,.12],10:[523.25,.12]};
+let on=false,timer,step=0,next=0;
+function hit(s,t){if(s%8==0)tone('sine',150,45,t,.3,.9,false);if(s==4||s==12){noise(t,.14,1500,.5,true);tone('triangle',200,120,t,.1,.3,true)}if(s%2==0)noise(t,.05,7000,.12,false);if(s in LEAD)tone('triangle',LEAD[s][0],0,t,.18,.3,true,3000)}
+$('#play').onclick=()=>{if(on){on=false;clearInterval(timer);$('#play').textContent='▶ Odtwórz';return}AC.resume();on=true;$('#play').textContent='■ Zatrzymaj';step=0;next=AC.currentTime+.05;
+ timer=setInterval(()=>{while(next<AC.currentTime+.2){hit(step,next);next+=BEAT/4;step=(step+1)%16}},30)};
+const P=[['Sucho',{rOn:false,dOn:false},'Bez efektów przestrzennych: dźwięk jest blisko i „płaski”.'],
+['Mały pokój',{rOn:true,dOn:false,rm:15,rd:.6,rp:5,rh:7000},'Krótki, subtelny pogłos: dźwięk dostaje przestrzeń, ale nie traci wyrazistości.'],
+['Hala',{rOn:true,dOn:false,rm:35,rd:3.5,rp:35,rh:5000},'Długi pogłos z pre-delay: duża przestrzeń, a werbel nadal wyraźny.'],
+['Echo punktowane',{rOn:true,dOn:true,rm:15,rd:1.2,rp:20,rh:6000,dm:30,dt:.75,df:40,dk:4000},'Delay na 1/8 punktowanej: klasyczny rytmiczny efekt, który układa się w groove.'],
+['Dub',{rOn:true,dOn:true,rm:20,rd:2.5,rp:20,rh:4000,dm:45,dt:1,df:70,dk:2500},'Długi delay z wysokim feedbackiem i przyciemnionymi powtórkami.'],
+['Za dużo!',{rOn:true,dOn:true,rm:80,rd:5.5,rp:0,rh:12000,dm:70,dt:.25,df:85,dk:10000},'Pogłos i delay przesadzone: miks się „rozpływa” i traci rytm. Tak NIE robimy.']];
+P.forEach(p=>{const b=document.createElement('button');b.textContent=p[0];b.onclick=()=>{Object.assign(S,{rOn:true,dOn:true},p[1]);ui();apply();makeIR();$('#desc').textContent=p[2]};$('#pre').appendChild(b)});
+addEventListener('resize',size);size();makeIR();ui();apply();draw();
+</script></body></html>

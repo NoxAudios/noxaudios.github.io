@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EQ – plac zabaw | 4NOX WAV</title>
+<style>
+:root{color-scheme:light;--bg:#f3f6f4;--card:#fff;--line:#d3dbd7;--text:#14181b;--muted:#5b6872;--acc:#08965d;--accd:rgba(8,150,93,.12);--grid:#d9dfdc;--spec:rgba(8,150,93,.28);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#101215;--card:#171a1f;--line:#262b32;--text:#e8ecef;--muted:#9aa5af;--acc:#5de8a5;--accd:rgba(93,232,165,.13);--grid:#262b32;--spec:rgba(93,232,165,.25)}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#101215;--card:#171a1f;--line:#262b32;--text:#e8ecef;--muted:#9aa5af;--acc:#5de8a5;--accd:rgba(93,232,165,.13);--grid:#262b32;--spec:rgba(93,232,165,.25)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:860px;margin:0 auto;padding:22px 16px 40px}
+.k{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);font-weight:600}
+h1{font-size:clamp(26px,5vw,36px);line-height:1.15;margin:6px 0 8px;letter-spacing:-.02em}
+h2{font-size:18px;margin:26px 0 10px}
+p{color:var(--muted);margin:0 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0 12px}
+button,select{font:inherit;font-size:14px;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer}
+button.on,button.sel{background:var(--accd);border-color:var(--acc);color:var(--acc);font-weight:600}
+button.play{background:var(--acc);color:#06140d;border-color:var(--acc);font-weight:700}
+canvas{display:block;width:100%;height:300px;touch-action:none;cursor:crosshair}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.info{display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:14px;margin-top:10px}
+.info b{color:var(--text)}
+.info input{accent-color:var(--acc);width:150px}
+.hear{border-left:3px solid var(--acc);background:var(--accd);border-radius:0 10px 10px 0;padding:10px 14px;color:var(--text);font-size:15px;margin-top:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.grid .card h3{margin:0 0 4px;font-size:15px;color:var(--acc)}
+.grid .card p{margin:0;font-size:14px}
+footer{margin-top:30px;font-size:13px;color:var(--muted);text-align:center}
+footer a{color:var(--acc);font-weight:600;text-decoration:none}
+</style></head><body><main>
+<div class="k">4NOX WAV · Szkoła produkcji muzyki</div>
+<h1>EQ – plac zabaw</h1>
+<p>Korektor (EQ) zmienia głośność wybranych częstotliwości. Włącz dźwięk, przeciągaj punkty na wykresie i słuchaj, co się dzieje. Nie potrzebujesz DAW-a.</p>
+
+<div class="bar">
+ <button id="play" class="play">▶ Odtwórz</button>
+ <select id="src" aria-label="Źródło dźwięku"><option value="beat">Źródło: prosty beat</option><option value="noise">Źródło: szum biały</option></select>
+ <button id="byp">EQ włączony</button>
+</div>
+
+<div class="card"><canvas id="g" aria-label="Wykres EQ"></canvas>
+ <div class="row" id="bands"></div>
+ <div class="info"><span id="rd"></span><label>Q (szerokość): <input type="range" id="q" min="0.3" max="10" step="0.1"></label></div>
+ <p style="margin:8px 0 0;font-size:13px">Przeciągaj punkty. Kółkiem myszy zmieniasz szerokość (Q) zaznaczonego punktu.</p>
+</div>
+
+<h2>Gotowe ustawienia</h2>
+<div class="row" id="pre"></div>
+<div class="hear" id="desc">Wybierz ustawienie albo ustaw punkty sam.</div>
+
+<h2>Ćwiczenia</h2>
+<div class="grid">
+ <div class="card"><h3>1. Wytnij muł</h3><p>Włącz beat. Opuść punkt 2 (ok. 250 Hz) o 4–6 dB. Dźwięk robi się czystszy. Przełączaj „EQ włączony” i porównaj.</p></div>
+ <div class="card"><h3>2. Dodaj powietrza</h3><p>Podbij punkt 5 (ok. 10 kHz) o 3–5 dB. Wysokie tony stają się bardziej otwarte. Nie przesadzaj, bo zrobi się syczenie.</p></div>
+ <div class="card"><h3>3. Efekt telefonu</h3><p>Wybierz ustawienie „Telefon”. Zniknął dół i góra, została tylko środkowa część pasma.</p></div>
+</div>
+<div class="hear">Zasada praktyczna: <b>najpierw tnij, potem podbijaj</b>. Wycięcie tego, co przeszkadza, zwykle daje czystszy efekt niż podbijanie tego, co lubisz.</div>
+
+<footer>Kurs produkcji muzyki · <a href="https://4noxwav.com">4noxwav.com</a></footer>
+</main>
+<script>
+const $=s=>document.querySelector(s),cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+const AC=new (window.AudioContext||window.webkitAudioContext)();
+const DF=[80,250,1000,4000,10000],DQ=[.7,1,1,1,.7];
+const B=[['lowshelf','Bas'],['peaking','Niskie środki'],['peaking','Środek'],['peaking','Prezencja'],['highshelf','Powietrze']].map((x,i)=>({t:x[0],n:x[1],f:DF[i],g:0,q:DQ[i]}));
+const F=B.map(b=>{const f=AC.createBiquadFilter();f.type=b.t;return f});
+const an=AC.createAnalyser();an.fftSize=4096;an.smoothingTimeConstant=.8;
+const inp=AC.createGain(),mst=AC.createGain();mst.gain.value=.7;
+inp.connect(F[0]);for(let i=0;i<4;i++)F[i].connect(F[i+1]);F[4].connect(an);an.connect(mst);mst.connect(AC.destination);
+let bypass=false,sel=1,playing=false,timer,ns,step=0,bc=0,next=0;
+function apply(){B.forEach((b,i)=>{const f=F[i];f.frequency.value=b.f;f.Q.value=b.q;f.gain.value=bypass?0:b.g})}
+const NB=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate);{const d=NB.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+function noise(t,dur,hp,g){const s=AC.createBufferSource();s.buffer=NB;const h=AC.createBiquadFilter();h.type='highpass';h.frequency.value=hp;const a=AC.createGain();a.gain.setValueAtTime(g,t);a.gain.exponentialRampToValueAtTime(.001,t+dur);s.connect(h);h.connect(a);a.connect(inp);s.start(t);s.stop(t+dur)}
+function tone(type,f1,f2,t,dur,g,lp){const o=AC.createOscillator();o.type=type;o.frequency.setValueAtTime(f1,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+dur*.5);const a=AC.createGain();a.gain.setValueAtTime(g,t);a.gain.exponentialRampToValueAtTime(.001,t+dur);let n=o;if(lp){const l=AC.createBiquadFilter();l.frequency.value=lp;o.connect(l);n=l}n.connect(a);a.connect(inp);o.start(t);o.stop(t+dur+.05)}
+const BASS=[55,55,65.41,49];
+function hit(s,t){
+ if(s%8==0)tone('sine',150,45,t,.3,.9);
+ if(s%2==0)noise(t,.06,7000,.25);
+ if(s==0){bc++;[220,277.2,329.6].forEach(f=>tone('sawtooth',f,0,t,1.9,.06,2500))}
+ if([0,3,6,10,12].includes(s))tone('sawtooth',BASS[bc%4],0,t,.2,.28,500)}
+function start(){AC.resume();playing=true;$('#play').textContent='■ Zatrzymaj';
+ if($('#src').value=='beat'){step=0;bc=0;next=AC.currentTime+.05;timer=setInterval(()=>{while(next<AC.currentTime+.2){hit(step,next);next+=.125;step=(step+1)%16}},40)}
+ else{ns=AC.createBufferSource();ns.buffer=NB;ns.loop=true;const g=AC.createGain();g.gain.value=.25;ns.connect(g);g.connect(inp);ns.start()}}
+function stop(){playing=false;$('#play').textContent='▶ Odtwórz';clearInterval(timer);if(ns){ns.stop();ns=null}}
+$('#play').onclick=()=>playing?stop():start();
+$('#src').onchange=()=>{if(playing){stop();start()}};
+$('#byp').onclick=()=>{bypass=!bypass;$('#byp').textContent=bypass?'EQ wyłączony (oryginał)':'EQ włączony';$('#byp').classList.toggle('on',!bypass);apply()};
+$('#byp').classList.add('on');
+
+const cv=$('#g'),cx=cv.getContext('2d');let W,H;
+function size(){const d=devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0)}
+const LO=Math.log10(20),HI=Math.log10(20000),R=15;
+const X=f=>(Math.log10(f)-LO)/(HI-LO)*W,Y=g=>H/2-g/R*(H/2-16);
+const iX=x=>Math.pow(10,LO+x/W*(HI-LO)),iY=y=>(H/2-y)/(H/2-16)*R;
+function draw(){
+ const cs=getComputedStyle(document.documentElement),c=n=>cs.getPropertyValue(n).trim();
+ cx.clearRect(0,0,W,H);cx.font='11px Inter,system-ui,sans-serif';cx.lineWidth=1;
+ [[20,'Sub'],[60,'Bas'],[250,'Niskie środki'],[500,'Środek'],[2000,'Prezencja'],[6000,'Powietrze']].forEach(z=>{cx.strokeStyle=c('--grid');cx.beginPath();cx.moveTo(X(z[0]),0);cx.lineTo(X(z[0]),H);cx.stroke();cx.fillStyle=c('--muted');cx.fillText(z[1],X(z[0])+4,12)});
+ [-12,-6,0,6,12].forEach(g=>{cx.strokeStyle=c('--grid');cx.beginPath();cx.moveTo(0,Y(g));cx.lineTo(W,Y(g));cx.stroke();cx.fillStyle=c('--muted');cx.fillText((g>0?'+':'')+g+' dB',4,Y(g)-3)});
+ const fb=new Float32Array(an.frequencyBinCount);an.getFloatFrequencyData(fb);
+ cx.beginPath();cx.moveTo(0,H);for(let x=0;x<=W;x+=2){const i=Math.min(fb.length-1,Math.round(iX(x)/(AC.sampleRate/2)*fb.length)),v=cl((fb[i]+100)/70,0,1);cx.lineTo(x,H-v*H*.85)}cx.lineTo(W,H);cx.fillStyle=c('--spec');cx.fill();
+ const n=Math.ceil(W/3),fr=new Float32Array(n),m=new Float32Array(n),p=new Float32Array(n),t=new Float32Array(n);
+ for(let i=0;i<n;i++)fr[i]=iX(i*3);
+ F.forEach(f=>{f.getFrequencyResponse(fr,m,p);for(let i=0;i<n;i++)t[i]+=20*Math.log10(m[i])});
+ cx.beginPath();cx.moveTo(0,Y(0));for(let i=0;i<n;i++)cx.lineTo(i*3,Y(clamp(t[i])));cx.lineTo(W,Y(0));cx.fillStyle=c('--accd');cx.fill();
+ cx.beginPath();for(let i=0;i<n;i++)cx[i?'lineTo':'moveTo'](i*3,Y(clamp(t[i])));cx.strokeStyle=c('--acc');cx.lineWidth=2.5;cx.stroke();
+ B.forEach((b,i)=>{const x=X(b.f),y=Y(b.g);cx.beginPath();cx.arc(x,y,i==sel?12:10,0,7);cx.fillStyle=i==sel?c('--acc'):c('--card');cx.fill();cx.strokeStyle=c('--acc');cx.lineWidth=2;cx.stroke();cx.fillStyle=i==sel?'#06140d':c('--text');cx.textAlign='center';cx.font='bold 11px Inter,system-ui,sans-serif';cx.fillText(i+1,x,y+4);cx.textAlign='left'});
+ requestAnimationFrame(draw)}
+function clamp(v){return cl(v,-R-6,R+6)}
+
+const fmt=f=>f>=1000?(f/1000).toFixed(1)+' kHz':Math.round(f)+' Hz';
+function info(){const b=B[sel];$('#rd').innerHTML=`<b>${sel+1}. ${b.n}</b> · ${fmt(b.f)} · ${b.g>0?'+':''}${b.g.toFixed(1)} dB`;$('#q').value=b.q;document.querySelectorAll('#bands button').forEach((e,i)=>e.classList.toggle('sel',i==sel))}
+B.forEach((b,i)=>{const e=document.createElement('button');e.textContent=(i+1)+' '+b.n;e.onclick=()=>{sel=i;info()};$('#bands').appendChild(e)});
+$('#q').oninput=e=>{B[sel].q=+e.target.value;apply()};
+let drag=-1;const pos=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+cv.addEventListener('pointerdown',e=>{const[x,y]=pos(e);let bi=-1,bd=28;B.forEach((b,i)=>{const d=Math.hypot(X(b.f)-x,Y(b.g)-y);if(d<bd){bd=d;bi=i}});if(bi>=0){drag=bi;sel=bi;cv.setPointerCapture(e.pointerId);info()}});
+cv.addEventListener('pointermove',e=>{if(drag<0)return;const[x,y]=pos(e),b=B[drag];b.f=cl(iX(x),20,20000);b.g=cl(iY(y),-R,R);apply();info()});
+cv.addEventListener('pointerup',()=>drag=-1);
+cv.addEventListener('wheel',e=>{e.preventDefault();const b=B[sel];b.q=cl(b.q*Math.exp(-e.deltaY*.002),.3,10);apply();info()},{passive:false});
+
+const P=[['Płasko',[0,0,0,0,0],'Bez zmian. Punkt odniesienia, do którego możesz wracać.'],['Ciepło',[3,2,0,-1,-2],'Więcej dołu i niskich środków, mniej góry: dźwięk jest cieplejszy i łagodniejszy.'],['Jasność',[-1,0,0,3,5],'Podbita prezencja i góra: dźwięk jest bardziej otwarty i wyrazisty.'],['Bez mułu',[0,-5,0,0,0],'Cięcie okolic 250 Hz usuwa „muł”: dźwięk robi się czystszy i bardziej czytelny.'],['Telefon',[-15,-3,7,3,-15],'Odcięty dół i góra, podbity środek: tak brzmi rozmowa przez telefon.']];
+P.forEach(p=>{const e=document.createElement('button');e.textContent=p[0];e.onclick=()=>{B.forEach((b,i)=>{b.g=p[1][i];b.f=DF[i];b.q=DQ[i]});$('#desc').textContent=p[2];apply();info()};$('#pre').appendChild(e)});
+addEventListener('resize',size);size();apply();info();draw();
+</script></body></html>

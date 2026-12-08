@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Podstawy dźwięku – plac zabaw | 4NOX WAV</title>
+<style>
+:root{color-scheme:light;--bg:#f3f6f4;--card:#fff;--line:#d3dbd7;--text:#14181b;--muted:#5b6872;--acc:#08965d;--accd:rgba(8,150,93,.12);--grid:#d9dfdc;--warn:#c2410c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#101215;--card:#171a1f;--line:#262b32;--text:#e8ecef;--muted:#9aa5af;--acc:#5de8a5;--accd:rgba(93,232,165,.13);--grid:#262b32;--warn:#ffb36b}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#101215;--card:#171a1f;--line:#262b32;--text:#e8ecef;--muted:#9aa5af;--acc:#5de8a5;--accd:rgba(93,232,165,.13);--grid:#262b32;--warn:#ffb36b}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:860px;margin:0 auto;padding:22px 16px 40px}
+.k{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);font-weight:600}
+h1{font-size:clamp(26px,5vw,36px);line-height:1.15;margin:6px 0 8px;letter-spacing:-.02em}
+h2{font-size:18px;margin:26px 0 8px}p{color:var(--muted);margin:0 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+button,select{font:inherit;font-size:14px;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer}
+button.on{background:var(--accd);border-color:var(--acc);color:var(--acc);font-weight:600}
+button.play{background:var(--acc);color:#06140d;border-color:var(--acc);font-weight:700}
+canvas{display:block;width:100%;height:170px}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px 18px;margin-top:8px}
+.ctl label{font-size:14px;display:block}.ctl b{color:var(--acc);float:right}.ctl input{width:100%;accent-color:var(--acc)}
+.read{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;margin-top:8px}.read b{color:var(--acc)}
+.cells{display:grid;gap:4px;margin:10px 0}
+.cells i{height:38px;border-radius:7px;background:var(--grid);border:1px solid var(--line)}
+.cells i.b{background:color-mix(in srgb,var(--acc) 22%,var(--grid))}.cells i.n{background:var(--acc);border-color:var(--acc)}
+.hear{border-left:3px solid var(--acc);background:var(--accd);border-radius:0 10px 10px 0;padding:10px 14px;color:var(--text);font-size:15px;margin-top:10px}
+footer{margin-top:30px;font-size:13px;color:var(--muted);text-align:center}footer a{color:var(--acc);font-weight:600;text-decoration:none}
+</style></head><body><main>
+<div class="k">4NOX WAV · Szkoła produkcji muzyki</div>
+<h1>Podstawy dźwięku – plac zabaw</h1>
+<p>Trzy rzeczy, które musisz czuć, zanim zaczniesz produkować: <b>częstotliwość</b>, <b>głośność</b> i <b>tempo</b>. Włącz dźwięk i ruszaj suwakami.</p>
+
+<h2>1. Częstotliwość i głośność</h2>
+<div class="card">
+ <div class="row"><button id="tone" class="play">▶ Włącz ton</button>
+  <select id="type"><option value="sine">Sinus</option><option value="triangle">Trójkąt</option><option value="square">Prostokąt</option><option value="sawtooth">Piła</option></select></div>
+ <canvas id="c" aria-label="Przebieg fali"></canvas>
+ <div class="ctl">
+  <div><label>Częstotliwość <b id="fv"></b></label><input type="range" id="f" min="0" max="1000"></div>
+  <div><label>Głośność <b id="dv"></b></label><input type="range" id="d" min="-60" max="0" step="1" value="-18"></div>
+ </div>
+ <div class="read"><span>Nuta: <b id="nt"></b></span><span>Okres T: <b id="tp"></b></span><span>Amplituda: <b id="am"></b></span></div>
+</div>
+<div class="hear">Co słychać: im wyższa częstotliwość, tym wyższy dźwięk i krótszy okres fali. Obniżenie głośności o 6 dB zmniejsza amplitudę mniej więcej o połowę. Spróbuj 440 Hz: to nuta A (kamerton).</div>
+
+<h2>2. Tempo i siatka</h2>
+<div class="card">
+ <div class="row"><button id="met" class="play">▶ Metronom</button>
+  <select id="div"><option value="4">Siatka: 1/4</option><option value="8">Siatka: 1/8</option><option value="16" selected>Siatka: 1/16</option></select></div>
+ <div class="cells" id="cells"></div>
+ <div class="ctl"><div><label>Tempo <b id="bv"></b></label><input type="range" id="bpm" min="60" max="200" value="120"></div></div>
+ <div class="read"><span>1 ćwierćnuta: <b id="qn"></b></span><span>1 takt 4/4: <b id="br"></b></span></div>
+</div>
+<div class="hear">Co słychać: pierwszy klik w takcie jest wyższy. Przełącz siatkę na 1/8 i 1/16 i policz, ile razy „kliknie” na każdą ćwierćnutę.</div>
+<footer>Kurs produkcji muzyki · <a href="https://4noxwav.com">4noxwav.com</a></footer>
+</main>
+<script>
+const $=s=>document.querySelector(s),cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+const AC=new (window.AudioContext||window.webkitAudioContext)(),G=AC.createGain();G.connect(AC.destination);
+let osc=null;const S={f:440,type:'sine',db:-18};
+const freqOf=v=>20*Math.pow(600,v/1000);$('#f').value=Math.round(1000*Math.log(440/20)/Math.log(600));
+const NN=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+function ui(){S.f=freqOf(+$('#f').value);S.db=+$('#d').value;
+ $('#fv').textContent=(S.f<1000?Math.round(S.f)+' Hz':(S.f/1000).toFixed(2)+' kHz');$('#dv').textContent=S.db+' dB';
+ const m=12*Math.log2(S.f/440)+69,r=Math.round(m),c=Math.round((m-r)*100);$('#nt').textContent=NN[((r%12)+12)%12]+(Math.floor(r/12)-1)+(Math.abs(c)>5?' ('+(c>0?'+':'')+c+' centów)':'');
+ $('#tp').textContent=(1000/S.f).toFixed(S.f<100?1:2)+' ms';$('#am').textContent=Math.round(Math.pow(10,S.db/20)*100)+'%';
+ G.gain.value=Math.pow(10,S.db/20);if(osc){osc.frequency.value=S.f;osc.type=S.type}}
+$('#f').oninput=ui;$('#d').oninput=ui;$('#type').onchange=e=>{S.type=e.target.value;ui()};
+$('#tone').onclick=()=>{if(osc){osc.stop();osc=null;$('#tone').textContent='▶ Włącz ton';return}AC.resume();osc=AC.createOscillator();osc.type=S.type;osc.frequency.value=S.f;osc.connect(G);osc.start();$('#tone').textContent='■ Wyłącz ton'};
+const cv=$('#c'),cx=cv.getContext('2d');let W,H;
+function size(){const d=devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0)}
+function wave(t,x){const p=x-Math.floor(x+.5);return t=='sine'?Math.sin(2*Math.PI*x):t=='square'?(Math.sin(2*Math.PI*x)>=0?1:-1):t=='sawtooth'?2*p:2*Math.abs(2*p)-1}
+function draw(){const cs=getComputedStyle(document.documentElement),c=n=>cs.getPropertyValue(n).trim();cx.clearRect(0,0,W,H);
+ cx.strokeStyle=c('--grid');cx.lineWidth=1;cx.beginPath();cx.moveTo(0,H/2);cx.lineTo(W,H/2);cx.stroke();
+ const A=Math.pow(10,S.db/20)*(H/2-10);cx.strokeStyle=c('--acc');cx.lineWidth=2.5;cx.beginPath();
+ for(let x=0;x<=W;x++){const y=H/2-A*wave(S.type,3*x/W);x?cx.lineTo(x,y):cx.moveTo(x,y)}cx.stroke();
+ cx.strokeStyle=c('--warn');cx.setLineDash([4,4]);cx.beginPath();cx.moveTo(0,H/2);cx.moveTo(W/3,8);cx.lineTo(W/3,H-8);cx.stroke();cx.setLineDash([]);
+ cx.fillStyle=c('--muted');cx.font='11px system-ui,sans-serif';cx.fillText('jeden okres',W/3+6,16);requestAnimationFrame(draw)}
+// metronome
+let mOn=false,timer,step=0,next=0,cells=[];
+function build(){const n=+$('#div').value;$('#cells').style.gridTemplateColumns=`repeat(${n},1fr)`;$('#cells').innerHTML='';cells=[];for(let i=0;i<n;i++){const e=document.createElement('i');if(i%(n/4)==0)e.className='b';$('#cells').appendChild(e);cells.push(e)}}
+function bpmUi(){const b=+$('#bpm').value;$('#bv').textContent=b+' BPM';$('#qn').textContent=Math.round(60000/b)+' ms';$('#br').textContent=(240/b).toFixed(2)+' s'}
+function click(t,f,g){const o=AC.createOscillator(),a=AC.createGain();o.frequency.value=f;a.gain.setValueAtTime(g,t);a.gain.exponentialRampToValueAtTime(.001,t+.06);o.connect(a);a.connect(AC.destination);o.start(t);o.stop(t+.08)}
+function mark(i){cells.forEach((e,k)=>e.classList.toggle('n',k==i))}
+$('#met').onclick=()=>{if(mOn){mOn=false;clearInterval(timer);mark(-1);$('#met').textContent='▶ Metronom';return}
+ AC.resume();mOn=true;$('#met').textContent='■ Zatrzymaj';step=0;next=AC.currentTime+.05;
+ timer=setInterval(()=>{const n=+$('#div').value,dur=60/+$('#bpm').value/(n/4);while(next<AC.currentTime+.2){const s=step,q=n/4;click(next,s==0?1600:s%q==0?1000:700,s==0?.4:s%q==0?.3:.12);setTimeout(()=>mOn&&mark(s),Math.max(0,(next-AC.currentTime)*1000));next+=dur;step=(step+1)%n}},30)};
+$('#div').onchange=()=>{build();step=0};$('#bpm').oninput=bpmUi;
+addEventListener('resize',size);size();ui();build();bpmUi();draw();
+</script></body></html>

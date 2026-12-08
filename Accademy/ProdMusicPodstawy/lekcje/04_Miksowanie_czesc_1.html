@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mikser – plac zabaw | 4NOX WAV</title>
+<style>
+:root{color-scheme:light;--bg:#f3f6f4;--card:#fff;--line:#d3dbd7;--text:#14181b;--muted:#5b6872;--acc:#08965d;--accd:rgba(8,150,93,.12);--grid:#d9dfdc;--warn:#c2410c;--red:#d11a2a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#101215;--card:#171a1f;--line:#262b32;--text:#e8ecef;--muted:#9aa5af;--acc:#5de8a5;--accd:rgba(93,232,165,.13);--grid:#262b32;--warn:#ffb36b;--red:#ff5d6c}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#101215;--card:#171a1f;--line:#262b32;--text:#e8ecef;--muted:#9aa5af;--acc:#5de8a5;--accd:rgba(93,232,165,.13);--grid:#262b32;--warn:#ffb36b;--red:#ff5d6c}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:900px;margin:0 auto;padding:22px 16px 40px}
+.k{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);font-weight:600}
+h1{font-size:clamp(26px,5vw,36px);line-height:1.15;margin:6px 0 8px;letter-spacing:-.02em}
+h2{font-size:18px;margin:22px 0 8px}p{color:var(--muted);margin:0 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+button{font:inherit;font-size:14px;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer}
+button.play{background:var(--acc);color:#06140d;border-color:var(--acc);font-weight:700}
+button.sm{padding:4px 10px;font-size:13px;border-radius:8px}button.act{background:var(--accd);border-color:var(--acc);color:var(--acc);font-weight:700}button.mute.act{background:var(--accd);color:var(--warn);border-color:var(--warn)}
+.sc{overflow-x:auto}.mx{min-width:640px}
+.ch{display:grid;grid-template-columns:110px 1fr 1fr 130px 70px;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.ch:last-child{border-bottom:0}.hd{font-size:12px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;padding-top:0}
+.nm{font-weight:600;font-size:14px}input[type=range]{width:100%;accent-color:var(--acc)}
+.v{font-size:12px;color:var(--acc);font-weight:600;display:block}
+.mt{height:14px;border-radius:7px;background:linear-gradient(90deg,#1fb56f 0,#1fb56f 80%,#e5b02a 80%,#e5b02a 95%,#e23a46 95%);position:relative;overflow:hidden}
+.mt i{position:absolute;right:0;top:0;bottom:0;width:100%;background:var(--grid);transition:width .06s}
+.m{display:flex;gap:4px}
+.master{border-top:2px solid var(--line);margin-top:4px;padding-top:10px}
+.clip{display:inline-block;padding:2px 8px;border-radius:6px;font-size:12px;font-weight:700;background:var(--grid);color:var(--muted);margin-left:8px}.clip.on{background:var(--red);color:#fff}
+.hear{border-left:3px solid var(--acc);background:var(--accd);border-radius:0 10px 10px 0;padding:10px 14px;color:var(--text);font-size:15px;margin-top:10px}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.g3 h3{margin:0 0 4px;font-size:15px;color:var(--acc)}.g3 p{margin:0;font-size:14px}
+footer{margin-top:30px;font-size:13px;color:var(--muted);text-align:center}footer a{color:var(--acc);font-weight:600;text-decoration:none}
+</style></head><body><main>
+<div class="k">4NOX WAV · Szkoła produkcji muzyki</div>
+<h1>Mikser – plac zabaw</h1>
+<p>Pięć ścieżek w jednym miksie. Ustawiaj <b>poziomy</b> (dB) i <b>panoramę</b>, używaj mute i solo, i obserwuj mierniki. Na końcu każdy miks trafia na <b>master</b>, a ten nie może przekroczyć 0 dB.</p>
+<div class="row"><button id="play" class="play">▶ Odtwórz</button><span id="pre" class="row" style="margin:0"></span></div>
+
+<div class="card sc"><div class="mx" id="mx">
+ <div class="ch hd"><span>Ścieżka</span><span>Poziom (fader)</span><span>Panorama</span><span>Miernik</span><span>M / S</span></div>
+</div></div>
+<div class="hear" id="desc">Wybierz ustawienie albo ustaw fadery sam.</div>
+
+<h2>Ćwiczenia</h2>
+<div class="g3">
+<div class="card"><h3>1. Tłok na 0 dB</h3><p>Wybierz „Wszystko na 0 dB”. Master dochodzi do czerwonego. Obniżaj fadery po kolei, aż master zejdzie poniżej 0 dB.</p></div>
+<div class="card"><h3>2. Hierarchia</h3><p>Ustaw stopę i bas najgłośniej, a akordy i melodię ciszej. Które elementy mają „prowadzić” miks?</p></div>
+<div class="card"><h3>3. Panorama daje miejsce</h3><p>Wybierz „Szeroka panorama”. Przesuń akordy i melodię do środka i posłuchaj, jak miks się zagęszcza.</p></div>
+</div>
+<footer>Kurs produkcji muzyki · <a href="https://4noxwav.com">4noxwav.com</a></footer>
+</main>
+<script>
+const $=s=>document.querySelector(s),cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+const AC=new (window.AudioContext||window.webkitAudioContext)();
+const NAMES=['Stopa','Werbel i hi-hat','Bas','Akordy','Melodia'];
+const master=AC.createGain(),mAn=AC.createAnalyser(),mon=AC.createGain();mon.gain.value=.5;mAn.fftSize=1024;master.connect(mAn);mAn.connect(mon);mon.connect(AC.destination);
+const CH=NAMES.map(n=>{const i=AC.createGain(),f=AC.createGain(),p=AC.createStereoPanner(),a=AC.createAnalyser();a.fftSize=1024;i.connect(f);f.connect(p);p.connect(a);p.connect(master);return{n,i,f,p,a,db:-12,pan:0,mute:false,solo:false}});
+const dbG=d=>d<=-60?0:Math.pow(10,d/20);
+function apply(){const anyS=CH.some(c=>c.solo);CH.forEach(c=>{c.f.gain.value=(c.mute||(anyS&&!c.solo))?0:dbG(c.db);c.p.pan.value=c.pan/100});master.gain.value=dbG(MC.db)}
+const host=$('#mx');
+function row(c,i){const d=document.createElement('div');d.className='ch'+(i<0?' master':'');
+ d.innerHTML=`<span class="nm">${c.n}</span><div><input type="range" min="-60" max="6" step="1" value="${c.db}"><span class="v"></span></div>`+(i<0?'<div></div>':`<div><input type="range" min="-100" max="100" step="5" value="${c.pan}"><span class="v"></span></div>`)+`<div><div class="mt"><i></i></div></div>`+(i<0?'<span class="clip" id="clip">CLIP</span>':'<div class="m"><button class="sm mute">M</button><button class="sm solo">S</button></div>');host.appendChild(d);
+ const [f,p]=d.querySelectorAll('input'),v=d.querySelectorAll('.v');
+ const upd=()=>{v[0].textContent=(c.db<=-60?'−∞':(c.db>0?'+':'')+c.db)+' dB';if(p)v[1].textContent=c.pan==0?'środek':(c.pan<0?'L ':'P ')+Math.abs(c.pan)+'%'};
+ f.oninput=()=>{c.db=+f.value;upd();apply()};if(p)p.oninput=()=>{c.pan=+p.value;upd();apply()};
+ if(i>=0){const m=d.querySelector('.mute'),s=d.querySelector('.solo');m.onclick=()=>{c.mute=!c.mute;m.classList.toggle('act',c.mute);apply()};s.onclick=()=>{c.solo=!c.solo;s.classList.toggle('act',c.solo);apply()}}
+ c.el={f,p,upd,mt:d.querySelector('.mt i')};upd();return d}
+CH.forEach((c,i)=>row(c,i));const MC={n:'Master',db:0,pan:0,a:mAn};MC.set=row(MC,-1);
+function peak(a){const b=new Float32Array(a.fftSize);a.getFloatTimeDomainData(b);let m=0;for(const v of b)m=Math.max(m,Math.abs(v));return m}
+let hold=0;
+function meter(){[...CH,MC].forEach(c=>{const p=peak(c.a),db=p>1e-5?20*Math.log10(p):-90;c.el=c.el||{};const mt=(c===MC?host.querySelector('.master .mt i'):c.el.mt);mt.style.width=(100-cl((db+60)/66,0,1)*100)+'%';if(c===MC){hold=Math.max(hold-.3,db);const cp=$('#clip');cp.classList.toggle('on',db>=0);cp.textContent=db>=0?'CLIP!':(db>-90?Math.round(db)+' dB':'—')}});requestAnimationFrame(meter)}
+// sound
+const NB=AC.createBuffer(1,AC.sampleRate,AC.sampleRate);{const d=NB.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+function noise(ch,t,dur,hp,g){const s=AC.createBufferSource();s.buffer=NB;const f=AC.createBiquadFilter();f.type='highpass';f.frequency.value=hp;const a=AC.createGain();a.gain.setValueAtTime(g,t);a.gain.exponentialRampToValueAtTime(.001,t+dur);s.connect(f);f.connect(a);a.connect(CH[ch].i);s.start(t);s.stop(t+dur)}
+function tone(ch,type,f1,f2,t,dur,g,lp){const o=AC.createOscillator();o.type=type;o.frequency.setValueAtTime(f1,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+dur*.5);const a=AC.createGain();a.gain.setValueAtTime(g,t);a.gain.exponentialRampToValueAtTime(.001,t+dur);let n=o;if(lp){const l=AC.createBiquadFilter();l.frequency.value=lp;o.connect(l);n=l}n.connect(a);a.connect(CH[ch].i);o.start(t);o.stop(t+dur+.05)}
+const BASS=[55,43.65,65.41,49],CHD=[[220,261.6,329.6],[174.6,220,261.6],[261.6,329.6,392],[196,246.9,293.7]],LEAD={0:440,3:523.25,6:659.25,10:587.33,14:523.25};
+let on=false,timer,step=0,bc=-1,next=0;
+function hit(s,t){if(s==0)bc++;const q=((bc%4)+4)%4;
+ if(s==0||s==8||s==10)tone(0,'sine',150,45,t,.3,1);
+ if(s==4||s==12){noise(1,t,.14,1500,.5);tone(1,'triangle',200,120,t,.1,.35)}
+ if(s%2==0)noise(1,t,.05,7000,.16);
+ if([0,3,6,10,12].includes(s))tone(2,'sawtooth',BASS[q],0,t,.22,.3,500);
+ if(s==0)CHD[q].forEach(f=>tone(3,'sawtooth',f,0,t,1.9,.07,2500));
+ if(s in LEAD)tone(4,'square',LEAD[s],0,t,.25,.12,3000)}
+$('#play').onclick=()=>{if(on){on=false;clearInterval(timer);$('#play').textContent='▶ Odtwórz';return}
+ AC.resume();on=true;$('#play').textContent='■ Zatrzymaj';step=0;bc=-1;next=AC.currentTime+.05;
+ timer=setInterval(()=>{while(next<AC.currentTime+.2){hit(step,next);next+=60/100/4;step=(step+1)%16}},30)};
+const P=[['Wszystko na 0 dB',[0,0,0,0,0],[0,0,0,0,0],'Wszystkie ścieżki na 0 dB: suma przekracza 0 dB i master „clipuje”. Tak NIE robi się miksu.'],
+['Wyważony miks',[-8,-10,-9,-16,-12],[0,10,0,-30,30],'Stopa i bas jako fundament, perkusja wysoka obok, akordy i melodia ciszej i po bokach. Master ma zapas.'],
+['Szeroka panorama',[-8,-10,-9,-14,-11],[0,20,0,-70,70],'Akordy skrajnie w lewo, melodia w prawo: miks jest szeroki, a środek zostaje na stopę, bas i werbel.'],
+['Wszystko w środku',[-8,-10,-9,-14,-11],[0,0,0,0,0],'Te same poziomy, ale wszystko w środku. Elementy walczą o miejsce i miks jest „ciasny”.']];
+P.forEach(p=>{const b=document.createElement('button');b.textContent=p[0];b.onclick=()=>{CH.forEach((c,i)=>{c.db=p[1][i];c.pan=p[2][i];c.el.f.value=c.db;c.el.p.value=c.pan;c.el.upd()});$('#desc').textContent=p[3];apply()};$('#pre').appendChild(b)});
+apply();meter();
+</script></body></html>

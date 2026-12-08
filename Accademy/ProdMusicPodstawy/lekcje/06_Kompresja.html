@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kompresor – plac zabaw | 4NOX WAV</title>
+<style>
+:root{color-scheme:light;--bg:#f3f6f4;--card:#fff;--line:#d3dbd7;--text:#14181b;--muted:#5b6872;--acc:#08965d;--accd:rgba(8,150,93,.12);--grid:#d9dfdc;--warn:#c2410c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#101215;--card:#171a1f;--line:#262b32;--text:#e8ecef;--muted:#9aa5af;--acc:#5de8a5;--accd:rgba(93,232,165,.13);--grid:#262b32;--warn:#ffb36b}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#101215;--card:#171a1f;--line:#262b32;--text:#e8ecef;--muted:#9aa5af;--acc:#5de8a5;--accd:rgba(93,232,165,.13);--grid:#262b32;--warn:#ffb36b}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:860px;margin:0 auto;padding:22px 16px 40px}
+.k{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);font-weight:600}
+h1{font-size:clamp(26px,5vw,36px);line-height:1.15;margin:6px 0 8px;letter-spacing:-.02em}
+h2{font-size:18px;margin:26px 0 10px}p{color:var(--muted);margin:0 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.bar,.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 12px}
+button,select{font:inherit;font-size:14px;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer}
+button.on{background:var(--accd);border-color:var(--acc);color:var(--acc);font-weight:600}
+button.play{background:var(--acc);color:#06140d;border-color:var(--acc);font-weight:700}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.two{grid-template-columns:1fr}}
+canvas{display:block;width:100%;height:300px}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px 18px;margin-top:6px}
+.ctl label{font-size:14px;display:block}.ctl b{color:var(--acc);float:right}
+.ctl input{width:100%;accent-color:var(--acc)}
+.gr{height:18px;border-radius:9px;background:var(--grid);overflow:hidden;margin-top:4px}
+.gr i{display:block;height:100%;width:0;background:var(--warn);transition:width .05s}
+.hear{border-left:3px solid var(--acc);background:var(--accd);border-radius:0 10px 10px 0;padding:10px 14px;color:var(--text);font-size:15px;margin-top:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.grid h3{margin:0 0 4px;font-size:15px;color:var(--acc)}.grid p{margin:0;font-size:14px}
+footer{margin-top:30px;font-size:13px;color:var(--muted);text-align:center}footer a{color:var(--acc);font-weight:600;text-decoration:none}
+</style></head><body><main>
+<div class="k">4NOX WAV · Szkoła produkcji muzyki</div>
+<h1>Kompresor – plac zabaw</h1>
+<p>Kompresor ścisza głośne fragmenty, żeby zmniejszyć różnicę między cichym a głośnym. Włącz dźwięk, ruszaj suwakami i patrz, jak pracuje wykres oraz wskaźnik redukcji.</p>
+<div class="bar"><button id="play" class="play">▶ Odtwórz</button><button id="byp" class="on">Kompresor włączony</button></div>
+
+<div class="two">
+ <div class="card"><canvas id="g" aria-label="Krzywa kompresji"></canvas></div>
+ <div class="card"><canvas id="w" aria-label="Poziom sygnału"></canvas>
+  <div style="font-size:14px;margin-top:8px">Redukcja głośności: <b id="grv">0 dB</b></div><div class="gr"><i id="gri"></i></div></div>
+</div>
+<div class="card" style="margin-top:12px"><div class="ctl" id="ctl"></div></div>
+<div class="row" id="pre"></div><div class="hear" id="desc">Wybierz ustawienie albo ustaw suwaki sam.</div>
+
+<h2>Ćwiczenia</h2>
+<div class="grid">
+<div class="card"><h3>1. Znajdź próg</h3><p>Opuszczaj Threshold, aż wskaźnik zacznie się ruszać. Od tego momentu kompresor „łapie” najgłośniejsze uderzenia.</p></div>
+<div class="card"><h3>2. Ratio i charakter</h3><p>Ustaw Ratio 2:1, potem 10:1. Zobacz, jak krzywa się spłaszcza i jak zmienia się brzmienie.</p></div>
+<div class="card"><h3>3. Attack zabiera uderzenie</h3><p>Przy wolnym Attack klik stopy przechodzi nietknięty, przy szybkim zostaje stłumiony. Słychać to szczególnie na stopie.</p></div>
+</div>
+<div class="hear">Ten kompresor sam wyrównuje głośność po kompresji, więc A/B jest uczciwe. W DAW-ie robisz to ręcznie parametrem <b>Makeup gain</b>.</div>
+<footer>Kurs produkcji muzyki · <a href="https://4noxwav.com">4noxwav.com</a></footer>
+</main>
+<script>
+const $=s=>document.querySelector(s),cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+const AC=new (window.AudioContext||window.webkitAudioContext)();
+const comp=AC.createDynamicsCompressor(),inp=AC.createGain(),mst=AC.createGain(),aIn=AC.createAnalyser();mst.gain.value=.7;aIn.fftSize=1024;
+inp.connect(aIn);inp.connect(comp);comp.connect(mst);mst.connect(AC.destination);
+const P={t:-24,r:4,k:6,a:10,l:120};let bypass=false,playing=false,timer,step=0,bc=0,next=0;
+const D=[['t','Threshold','dB',-60,0,1],['r','Ratio',':1',1,20,.5],['k','Knee','dB',0,40,1],['a','Attack','ms',0,100,1],['l','Release','ms',10,1000,10]];
+function apply(){comp.threshold.value=bypass?0:P.t;comp.ratio.value=bypass?1:P.r;comp.knee.value=P.k;comp.attack.value=P.a/1000;comp.release.value=P.l/1000}
+D.forEach(d=>{const w=document.createElement('div');w.innerHTML=`<label>${d[1]} <b id="v${d[0]}"></b></label><input type="range" id="s${d[0]}" min="${d[3]}" max="${d[4]}" step="${d[5]}">`;$('#ctl').appendChild(w);const s=w.querySelector('input');s.oninput=()=>{P[d[0]]=+s.value;ui();apply()}});
+function ui(){D.forEach(d=>{$('#s'+d[0]).value=P[d[0]];$('#v'+d[0]).textContent=P[d[0]]+' '+d[2]})}
+const NB=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate);{const d=NB.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+function noise(t,dur,hp,g){const s=AC.createBufferSource();s.buffer=NB;const h=AC.createBiquadFilter();h.type='highpass';h.frequency.value=hp;const a=AC.createGain();a.gain.setValueAtTime(g,t);a.gain.exponentialRampToValueAtTime(.001,t+dur);s.connect(h);h.connect(a);a.connect(inp);s.start(t);s.stop(t+dur)}
+function tone(type,f1,f2,t,dur,g,lp){const o=AC.createOscillator();o.type=type;o.frequency.setValueAtTime(f1,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+dur*.5);const a=AC.createGain();a.gain.setValueAtTime(g,t);a.gain.exponentialRampToValueAtTime(.001,t+dur);let n=o;if(lp){const l=AC.createBiquadFilter();l.frequency.value=lp;o.connect(l);n=l}n.connect(a);a.connect(inp);o.start(t);o.stop(t+dur+.05)}
+const BASS=[55,55,65.41,49];
+function hit(s,t){
+ if(s%8==0)tone('sine',150,45,t,.3,1);
+ if(s==4||s==12){noise(t,.14,1500,.5);tone('triangle',200,120,t,.1,.4)}
+ if(s%2==0)noise(t,.05,7000,.12+(s%4==0?.1:0));
+ if(s==0){bc++;[220,277.2,329.6].forEach(f=>tone('sawtooth',f,0,t,1.9,.04,2500))}
+ if([0,3,6,10,12].includes(s))tone('sawtooth',BASS[bc%4],0,t,.2,.2,500)}
+$('#play').onclick=()=>{if(playing){playing=false;$('#play').textContent='▶ Odtwórz';clearInterval(timer);return}
+ AC.resume();playing=true;$('#play').textContent='■ Zatrzymaj';step=0;bc=0;next=AC.currentTime+.05;timer=setInterval(()=>{while(next<AC.currentTime+.2){hit(step,next);next+=.125;step=(step+1)%16}},40)};
+$('#byp').onclick=()=>{bypass=!bypass;$('#byp').textContent=bypass?'Kompresor wyłączony (oryginał)':'Kompresor włączony';$('#byp').classList.toggle('on',!bypass);apply()};
+
+function out(x){const T=P.t,K=P.k,R=P.r;if(bypass||R<=1)return x;if(2*(x-T)<-K)return x;if(2*Math.abs(x-T)<=K)return x+(1/R-1)*Math.pow(x-T+K/2,2)/(2*K);return T+(x-T)/R}
+const g=$('#g'),gx=g.getContext('2d'),w=$('#w'),wx=w.getContext('2d');let GW,GH,WW,WH;const hist=[];
+function size(){const d=devicePixelRatio||1;[[g,gx],[w,wx]].forEach(([c,x])=>{c.width=c.clientWidth*d;c.height=c.clientHeight*d;x.setTransform(d,0,0,d,0,0)});GW=g.clientWidth;GH=g.clientHeight;WW=w.clientWidth;WH=w.clientHeight}
+const MN=-60,MX=0,gX=v=>(v-MN)/(MX-MN)*(GW-34)+28,gY=v=>(GH-22)-(v-MN)/(MX-MN)*(GH-34);
+function peakDb(){const b=new Float32Array(aIn.fftSize);aIn.getFloatTimeDomainData(b);let m=0;for(const v of b)m=Math.max(m,Math.abs(v));return m>1e-5?20*Math.log10(m):-90}
+function draw(){const cs=getComputedStyle(document.documentElement),c=n=>cs.getPropertyValue(n).trim();
+ gx.clearRect(0,0,GW,GH);gx.font='11px system-ui,sans-serif';gx.lineWidth=1;
+ for(let v=-60;v<=0;v+=12){gx.strokeStyle=c('--grid');gx.beginPath();gx.moveTo(gX(v),gY(MN));gx.lineTo(gX(v),gY(MX));gx.moveTo(gX(MN),gY(v));gx.lineTo(gX(MX),gY(v));gx.stroke();gx.fillStyle=c('--muted');gx.fillText(v,gX(v)-8,GH-6);gx.fillText(v,2,gY(v)+4)}
+ gx.fillStyle=c('--muted');gx.fillText('wejście (dB)',GW-76,GH-6);gx.fillText('wyjście',2,10);
+ gx.setLineDash([4,4]);gx.strokeStyle=c('--muted');gx.beginPath();gx.moveTo(gX(MN),gY(MN));gx.lineTo(gX(MX),gY(MX));gx.stroke();gx.setLineDash([]);
+ gx.strokeStyle=c('--warn');gx.beginPath();gx.moveTo(gX(P.t),gY(MN));gx.lineTo(gX(P.t),gY(MX));gx.stroke();
+ gx.strokeStyle=c('--acc');gx.lineWidth=3;gx.beginPath();for(let v=MN;v<=MX;v+=1){const y=gY(cl(out(v),MN,MX));v==MN?gx.moveTo(gX(v),y):gx.lineTo(gX(v),y)}gx.stroke();
+ const pk=peakDb(),o=out(pk);gx.fillStyle=c('--acc');gx.beginPath();gx.arc(gX(cl(pk,MN,MX)),gY(cl(o,MN,MX)),6,0,7);gx.fill();
+ const red=playing?Math.max(0,pk-o):0;hist.push([pk,o]);if(hist.length>WW/2)hist.shift();
+ $('#grv').textContent='−'+red.toFixed(1)+' dB';$('#gri').style.width=cl(red/20,0,1)*100+'%';
+ wx.clearRect(0,0,WW,WH);const Y=v=>WH-12-(cl(v,MN,0)-MN)/(MX-MN)*(WH-24);
+ wx.strokeStyle=c('--warn');wx.setLineDash([4,4]);wx.beginPath();wx.moveTo(0,Y(P.t));wx.lineTo(WW,Y(P.t));wx.stroke();wx.setLineDash([]);wx.fillStyle=c('--muted');wx.font='11px system-ui,sans-serif';wx.fillText('threshold',4,Y(P.t)-4);wx.fillText('wejście (przed)  /  wyjście (po)',4,12);
+ [[0,c('--muted'),1.5],[1,c('--acc'),2.5]].forEach(([i,col,lw])=>{wx.strokeStyle=col;wx.lineWidth=lw;wx.beginPath();hist.forEach((h,k)=>{const y=Y(h[i]);k?wx.lineTo(k*2,y):wx.moveTo(0,y)});wx.stroke()});
+ requestAnimationFrame(draw)}
+const PR=[['Delikatnie',{t:-18,r:2,k:12,a:30,l:200},'Łagodne 2:1: dźwięk jest bardziej wyrównany, ale naturalny. Dobry początek do wokalu i basu.'],['Mocno',{t:-30,r:8,k:6,a:10,l:150},'Wysokie ratio: głośne uderzenia są mocno ściskane, brzmienie jest gęstsze i bardziej „wciśnięte”.'],['Limiter',{t:-12,r:20,k:0,a:1,l:80},'Ratio 20:1 i szybki atak: szczyty są niemal ucięte. Tak działa limiter.'],['Wolny atak',{t:-26,r:4,k:6,a:60,l:150},'Wolny Attack przepuszcza początek dźwięku, więc klik stopy i uderzenie werbla są zachowane.']];
+PR.forEach(p=>{const e=document.createElement('button');e.textContent=p[0];e.onclick=()=>{Object.assign(P,p[1]);$('#desc').textContent=p[2];ui();apply()};$('#pre').appendChild(e)});
+addEventListener('resize',size);size();ui();apply();draw();
+</script></body></html>

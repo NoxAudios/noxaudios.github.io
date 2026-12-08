@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Podstawy produkcji muzyki – Lekcje 1–8 | 4NOX WAV</title>
+<link rel="icon" type="image/png" href="../../Nox Audios Logo.png">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f3f6f4;--card:#fff;--line:#d3dbd7;--text:#14181b;--muted:#5b6872;
+  --acc:#08965d;--accd:rgba(8,150,93,.12);--warn:#c2410c;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#101215;--card:#171a1f;--line:#262b32;--text:#e8ecef;--muted:#9aa5af;
+    --acc:#5de8a5;--accd:rgba(93,232,165,.13);--warn:#ffb36b;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#101215;--card:#171a1f;--line:#262b32;--text:#e8ecef;--muted:#9aa5af;
+  --acc:#5de8a5;--accd:rgba(93,232,165,.13);--warn:#ffb36b;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+main{max-width:920px;margin:0 auto;padding:22px 16px 48px}
+.topbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  margin-bottom:22px;
+}
+.back, .theme-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  font:inherit;
+  font-size:13px;
+  font-weight:600;
+  color:var(--text);
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:999px;
+  padding:7px 14px;
+  text-decoration:none;
+  cursor:pointer;
+  transition:border-color .15s, background-color .15s;
+}
+.back:hover, .theme-btn:hover{border-color:var(--acc)}
+.k{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);font-weight:600}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:6px 0 8px;letter-spacing:-.02em}
+.lead{color:var(--muted);margin:0 0 22px;max-width:66ch}
+.lessons{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:12px;
+}
+.lesson{
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:12px;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:16px;
+  text-decoration:none;
+  color:inherit;
+  transition:transform .14s ease, border-color .14s ease, box-shadow .14s ease;
+}
+a.lesson:hover{
+  transform:translateY(-2px);
+  border-color:var(--acc);
+  box-shadow:0 8px 24px -12px rgba(0,0,0,.22);
+}
+a.lesson:focus-visible{
+  outline:2px solid var(--acc);
+  outline-offset:2px;
+}
+.lesson.disabled{
+  opacity:.42;
+  filter:grayscale(1);
+  pointer-events:none;
+  user-select:none;
+}
+.lesson-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+}
+.num{
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--acc);
+  background:var(--accd);
+  padding:4px 10px;
+  border-radius:999px;
+}
+.lesson.disabled .num{
+  color:var(--muted);
+  background:transparent;
+  border:1px solid var(--line);
+}
+.tag{
+  font-size:12px;
+  color:var(--muted);
+}
+.lesson h2{
+  font-size:17px;
+  line-height:1.25;
+  margin:8px 0 6px;
+}
+.lesson p{
+  margin:0;
+  font-size:14px;
+  color:var(--muted);
+}
+.cta{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  align-self:flex-start;
+  font-size:13px;
+  font-weight:700;
+  border-radius:999px;
+  padding:7px 14px;
+  background:var(--acc);
+  color:#06140d;
+}
+.lesson.disabled .cta{
+  background:transparent;
+  color:var(--muted);
+  border:1px solid var(--line);
+  font-weight:600;
+}
+footer{
+  margin-top:34px;
+  font-size:13px;
+  color:var(--muted);
+  text-align:center;
+}
+footer a{color:var(--acc);font-weight:600;text-decoration:none}
+</style>
+</head>
+<body>
+<main>
+  <div class="topbar">
+    <a class="back" href="../../index.html">← Strona główna 4NOX WAV</a>
+    <button type="button" class="theme-btn" id="themeBtn" aria-label="Przełącz motyw">Motyw: auto</button>
+  </div>
+
+  <div class="k">4NOX WAV · Szkoła produkcji muzyki</div>
+  <h1>Podstawy produkcji muzycznej</h1>
+  <p class="lead">Interaktywne lekcje i place zabaw w przeglądarce — eksperymentuj z dźwiękiem, rytmem, miksem i masteringiem bez otwierania DAW-a. Wybierz lekcję od 1 do 8.</p>
+
+  <section class="lessons" aria-label="Menu lekcji od 1 do 8">
+    <a class="lesson" href="lekcje/01_Podstawy_dzwieku_i_DAW.html">
+      <div>
+        <div class="lesson-head"><span class="num">Lekcja 1</span><span class="tag">Plac zabaw</span></div>
+        <h2>Podstawy dźwięku i DAW</h2>
+        <p>Częstotliwość, głośność w dB, kształty fali, tempo (BPM) i podziały rytmiczne.</p>
+      </div>
+      <span class="cta">Otwórz lekcję →</span>
+    </a>
+
+    <a class="lesson" href="lekcje/02_Piano_roll_i_rytm.html">
+      <div>
+        <div class="lesson-head"><span class="num">Lekcja 2</span><span class="tag">Plac zabaw</span></div>
+        <h2>Piano roll i rytm</h2>
+        <p>Siatka 16 kroków, perkusja, melodia w skali, gotowe wzory i parametr swing.</p>
+      </div>
+      <span class="cta">Otwórz lekcję →</span>
+    </a>
+
+    <div class="lesson disabled" aria-disabled="true">
+      <div>
+        <div class="lesson-head"><span class="num">Lekcja 3</span></div>
+      </div>
+    </div>
+
+    <a class="lesson" href="lekcje/04_Miksowanie_czesc_1.html">
+      <div>
+        <div class="lesson-head"><span class="num">Lekcja 4</span><span class="tag">Plac zabaw</span></div>
+        <h2>Miksowanie – część 1 (Mikser)</h2>
+        <p>Fadery głośności, panorama L/P, mute, solo oraz kontrola zapasu na sumie master.</p>
+      </div>
+      <span class="cta">Otwórz lekcję →</span>
+    </a>
+
+    <a class="lesson" href="lekcje/05_EQ.html">
+      <div>
+        <div class="lesson-head"><span class="num">Lekcja 5</span><span class="tag">Plac zabaw</span></div>
+        <h2>EQ – korektor</h2>
+        <p>5-pasmowy korektor z analizatorem widma, regulacją szerokości Q i presetami.</p>
+      </div>
+      <span class="cta">Otwórz lekcję →</span>
+    </a>
+
+    <a class="lesson" href="lekcje/06_Kompresja.html">
+      <div>
+        <div class="lesson-head"><span class="num">Lekcja 6</span><span class="tag">Plac zabaw</span></div>
+        <h2>Kompresja</h2>
+        <p>Threshold, Ratio, Knee, Attack, Release, krzywa kompresji i wskaźnik redukcji.</p>
+      </div>
+      <span class="cta">Otwórz lekcję →</span>
+    </a>
+
+    <a class="lesson" href="lekcje/07_Poglos_i_delay.html">
+      <div>
+        <div class="lesson-head"><span class="num">Lekcja 7</span><span class="tag">Plac zabaw</span></div>
+        <h2>Pogłos i delay</h2>
+        <p>Efekty przestrzenne: czas pogłosu, pre-delay, tłumienie wysokich i rytmiczne echo.</p>
+      </div>
+      <span class="cta">Otwórz lekcję →</span>
+    </a>
+
+    <a class="lesson" href="lekcje/08_Mastering_i_eksport.html">
+      <div>
+        <div class="lesson-head"><span class="num">Lekcja 8</span><span class="tag">Plac zabaw</span></div>
+        <h2>Mastering i eksport</h2>
+        <p>Łańcuch masteringowy, limiter, porównanie A/B oraz pomiar szczytu i LUFS.</p>
+      </div>
+      <span class="cta">Otwórz lekcję →</span>
+    </a>
+  </section>
+
+  <footer>Kurs produkcji muzyki · <a href="https://4noxwav.com">4noxwav.com</a></footer>
+</main>
+<script>
+const root=document.documentElement,btn=document.getElementById('themeBtn'),KEY='nox_academy_theme';
+const modes=['auto','dark','light'],labels={auto:'Motyw: auto',dark:'Motyw: ciemny',light:'Motyw: jasny'};
+function applyTheme(m){
+  if(m==='auto')root.removeAttribute('data-theme');
+  else root.setAttribute('data-theme',m);
+  btn.textContent=labels[m];
+}
+let cur=localStorage.getItem(KEY)||'auto';
+if(!modes.includes(cur))cur='auto';
+applyTheme(cur);
+btn.onclick=()=>{
+  cur=modes[(modes.indexOf(cur)+1)%modes.length];
+  localStorage.setItem(KEY,cur);
+  applyTheme(cur);
+};
+</script>
+</body>
+</html>
